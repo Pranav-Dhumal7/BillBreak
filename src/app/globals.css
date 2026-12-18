@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f3eee2;
+  --color-paper-deep: #e9e1cf;
+  --color-cream: #fbf8f1;
+  --color-ink: #122b26;
+  --color-ink-soft: #3d5850;
+  --color-line: #d6cdb9;
+  --color-leaf: #1f6b57;
+  --color-leaf-dark: #154a3c;
+  --color-lime: #c9f36b;
+  --color-sun: #f1b64d;
+  --color-clay: #d9674a;
+  --color-night: #0f2621;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--color-lime);
+  color: var(--color-night);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 43, 38, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 43, 38, 0.07) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* Native details marker removed; the custom chevron is drawn in ResultsView. */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
