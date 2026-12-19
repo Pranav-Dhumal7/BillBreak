@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getSiteUrl } from "@/lib/env";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,14 +15,30 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_TITLE = "Billbreak — Find the money in your LLM bill";
+const SITE_DESCRIPTION =
+  "Free LLM cost audit by Meterline. Describe your workload, compare current models, apply caching, batch, routing and committed capacity, and see your monthly and annual savings.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Billbreak — Find the money in your LLM bill",
+    default: SITE_TITLE,
     template: "%s · Billbreak",
   },
-  description:
-    "Free LLM cost audit by Meterline. Describe your workload, compare current models, apply caching, batch, routing and committed capacity, and see your monthly and annual savings.",
+  description: SITE_DESCRIPTION,
   applicationName: "Billbreak",
+  openGraph: {
+    type: "website",
+    siteName: "Billbreak",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {
@@ -36,6 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">

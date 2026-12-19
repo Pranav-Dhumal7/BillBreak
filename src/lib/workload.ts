@@ -365,28 +365,49 @@ export function restoreDraft(raw: string | null): WorkloadDraft | null {
   }
 }
 
+/** Validates an unknown object (API body, storage row) as a Workload. */
+export function parseWorkloadObject(raw: unknown): Workload | null {
+  if (!isRecord(raw) || !Array.isArray(raw.lines)) return null;
+  const lines: WorkloadLine[] = [];
+  for (const item of raw.lines) {
+    if (!isRecord(item)) return null;
+    if (
+      typeof item.id !== "string" ||
+      !isProviderId(item.providerId) ||
+      typeof item.modelId !== "string" ||
+      typeof item.requestsPerMonth !== "number" ||
+      typeof item.avgInputTokens !== "number" ||
+      typeof item.avgOutputTokens !== "number" ||
+      !isTaskType(item.taskType) ||
+      !isQualityRequirement(item.qualityRequirement) ||
+      typeof item.repeatedPrefixPct !== "number" ||
+      typeof item.batchEligiblePct !== "number"
+    ) {
+      return null;
+    }
+    lines.push({
+      id: item.id,
+      providerId: item.providerId,
+      modelId: item.modelId,
+      requestsPerMonth: item.requestsPerMonth,
+      avgInputTokens: item.avgInputTokens,
+      avgOutputTokens: item.avgOutputTokens,
+      taskType: item.taskType,
+      qualityRequirement: item.qualityRequirement,
+      repeatedPrefixPct: item.repeatedPrefixPct,
+      batchEligiblePct: item.batchEligiblePct,
+    });
+  }
+  const workload: Workload = { lines };
+  if (Object.keys(validateWorkload(workload)).length > 0) return null;
+  return workload;
+}
+
 /** Loads a saved, validated workload for the results page. */
 export function restoreWorkload(raw: string | null): Workload | null {
   if (!raw) return null;
   try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!isRecord(parsed) || !Array.isArray(parsed.lines)) return null;
-    const workload = parsed as unknown as Workload;
-    if (Object.keys(validateWorkload(workload)).length > 0) return null;
-    return {
-      lines: workload.lines.map((line) => ({
-        id: line.id,
-        providerId: line.providerId,
-        modelId: line.modelId,
-        requestsPerMonth: line.requestsPerMonth,
-        avgInputTokens: line.avgInputTokens,
-        avgOutputTokens: line.avgOutputTokens,
-        taskType: line.taskType,
-        qualityRequirement: line.qualityRequirement,
-        repeatedPrefixPct: line.repeatedPrefixPct,
-        batchEligiblePct: line.batchEligiblePct,
-      })),
-    };
+    return parseWorkloadObject(JSON.parse(raw) as unknown);
   } catch {
     return null;
   }

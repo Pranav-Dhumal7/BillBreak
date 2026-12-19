@@ -23,12 +23,21 @@ import {
   restoreWorkload,
   type Workload,
 } from "@/lib/workload";
+import { LeadForm } from "./LeadForm";
+import { ShareReport } from "./ShareReport";
 import { LeverChart } from "./LeverChart";
 import { LEVER_COLORS } from "./leverColors";
 
 interface ReportState {
   workload: Workload;
   isSample: boolean;
+}
+
+interface ResultsViewProps {
+  /** Present on the public /r/[slug] page: render this workload, read nothing from storage. */
+  sharedWorkload?: Workload;
+  /** Existing public slug, when known. */
+  shareSlug?: string;
 }
 
 const CHANGE_META: Record<
@@ -371,12 +380,18 @@ function LineCard({ line, index }: { line: LineAnalysis; index: number }) {
   );
 }
 
-export function ResultsView() {
-  const [report, setReport] = useState<ReportState | null>(null);
+export function ResultsView({ sharedWorkload, shareSlug }: ResultsViewProps = {}) {
+  const [report, setReport] = useState<ReportState | null>(() =>
+    sharedWorkload ? { workload: sharedWorkload, isSample: false } : null,
+  );
+  const [slug, setSlug] = useState<string | null>(shareSlug ?? null);
+  const isShared = Boolean(sharedWorkload);
 
   useEffect(() => {
     // Open the report at the top. A user may arrive here from the bottom of the form.
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    // Shared reports come from the server prop. No browser storage is read.
+    if (sharedWorkload) return;
     const saved = restoreWorkload(readBrowserStorage(WORKLOAD_STORAGE_KEY));
     // The report loads once from browser storage after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -385,7 +400,7 @@ export function ResultsView() {
         ? { workload: saved, isSample: false }
         : { workload: SAMPLE_WORKLOAD, isSample: true },
     );
-  }, []);
+  }, [sharedWorkload]);
 
   const analysis = useMemo(
     () => (report ? analyseWorkload(report.workload) : null),
@@ -403,7 +418,9 @@ export function ResultsView() {
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-leaf">
-            Report / {report.isSample ? "Sample workload" : "Your workload"}
+            {isShared
+              ? "Shared report / Workload and savings only"
+              : `Report / ${report.isSample ? "Sample workload" : "Your workload"}`}
           </p>
           <h1 className="mt-3 max-w-3xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl">
             Your LLM bill, broken down.
@@ -413,16 +430,22 @@ export function ResultsView() {
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          {report.isSample && (
-            <span className="rounded-full border border-sun/50 bg-sun/15 px-3 py-1.5 text-xs font-semibold text-[#6d4d08]">
-              Using sample data
+          {isShared ? (
+            <span className="rounded-full border border-leaf/25 bg-leaf/10 px-3 py-1.5 text-xs font-semibold text-leaf">
+              Public link · no personal details
             </span>
+          ) : (
+            report.isSample && (
+              <span className="rounded-full border border-sun/50 bg-sun/15 px-3 py-1.5 text-xs font-semibold text-[#6d4d08]">
+                Using sample data
+              </span>
+            )
           )}
           <Link
             href="/#workload"
             className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-leaf/40 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
           >
-            Edit workload
+            {isShared ? "Run my own audit" : "Edit workload"}
           </Link>
         </div>
       </div>
@@ -485,6 +508,44 @@ export function ResultsView() {
           <BandCallout band={band} analysis={analysis} />
         </div>
       </section>
+
+      {isShared ? (
+        <section className="mt-6 flex flex-col gap-4 rounded-[1.75rem] border border-ink/10 bg-cream/90 p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-leaf">
+              Your own bill
+            </p>
+            <h2 className="mt-2 text-balance text-2xl font-semibold tracking-[-0.035em] text-ink">
+              Want numbers like these for your stack?
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-ink-soft">
+              Describe your workload in plain English or fill the manual form.
+              Free, no login, about a minute.
+            </p>
+          </div>
+          <Link
+            href="/#workload"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-lg shadow-ink/15 transition hover:bg-leaf-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+          >
+            Run a free audit
+          </Link>
+        </section>
+      ) : (
+        <>
+          <ShareReport
+            workload={report.workload}
+            slug={slug}
+            onSlugCreated={setSlug}
+          />
+          <LeadForm
+            key={band}
+            workload={report.workload}
+            interest={band === "low" ? "price_drop_alert" : "report"}
+            slug={slug}
+            onSlugCreated={setSlug}
+          />
+        </>
+      )}
 
       <section className="mt-8 rounded-[2rem] border border-ink/10 bg-cream/85 p-6 shadow-sm sm:p-8">
         <div className="grid gap-7 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
