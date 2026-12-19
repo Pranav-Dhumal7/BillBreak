@@ -47,3 +47,7 @@ alter table public.llm_usage enable row level security;
 revoke all on public.reports from anon, authenticated;
 revoke all on public.leads from anon, authenticated;
 revoke all on public.llm_usage from anon, authenticated;
+
+grant all on public.reports to service_role;
+grant all on public.leads to service_role;
+grant all on public.llm_usage to service_role;
