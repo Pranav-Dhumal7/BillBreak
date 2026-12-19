@@ -206,9 +206,9 @@ function LineCard({ line, index }: { line: LineAnalysis; index: number }) {
             </span>
             <div>
               <h3 className="text-lg font-semibold tracking-tight text-ink">
-                {line.taskLabel}{" "}
+                {line.taskLabel}
                 <span className="font-normal text-ink-soft">
-                  · {line.qualityLabel}
+                  {" · "}{line.qualityLabel}
                 </span>
               </h3>
               <p className="mt-0.5 text-sm text-ink-soft">

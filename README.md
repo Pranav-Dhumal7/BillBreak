@@ -1,52 +1,41 @@
 # Billbreak
 
-Free LLM spend audit. Enter your LLM workload, get estimated savings from five levers: model choice, prompt caching, batch pricing, smart routing, and committed capacity.
+Free LLM spend audit by Meterline. Describe your LLM workload and Billbreak
+shows what you spend today, which cheaper models would meet your quality needs,
+which pricing levers you're missing, and your total potential monthly and
+annual savings. Built for engineers and founders who own an LLM budget but
+don't have time to benchmark models or track provider price changes.
 
-Built with Next.js 16, React 19, Tailwind CSS 4, and Vitest.
+## Screenshots and demo video
 
-## Free stack used
+- Screenshot 1: Home page with sample audit (add `docs/screenshots/home.png`)
+- Screenshot 2: Workload form with AI intake (add `docs/screenshots/form.png`)
+- Screenshot 3: Results page with lever chart (add `docs/screenshots/results.png`)
+- Screenshot 4: Shared report page (add `docs/screenshots/shared.png`)
+- Demo video: (add link here)
 
-- **AI intake**: Ollama (local, free) or OpenAI (optional, paid).
-- **Database**: Supabase free tier.
-- **Email**: Resend free tier (3,000 emails/month).
-- **Hosting**: Vercel Hobby (free).
+## Quick start
 
-The app works with AI intake off. The manual form needs no API key.
+### Install and run locally
 
-## Prerequisites
+```bash
+git clone git@github.com:Pranav-Dhumal7/BillBreak.git
+cd BillBreak
+npm install
+cp .env.example .env.local   # create .env.local with the variables below
+npm run dev -- --hostname 127.0.0.1 --port 3100
+```
 
-- Node.js 20+
-- npm
-- Ollama (optional, for AI intake): https://ollama.com
+Open http://127.0.0.1:3100.
 
-## Setup
+### Deploy
 
-1. Clone the repo and install dependencies:
-   ```bash
-   git clone git@github.com:Pranav-Dhumal7/BillBreak.git
-   cd BillBreak
-   npm install
-   ```
+1. Push to GitHub.
+2. Import the repo in Vercel.
+3. Add all env vars below in Vercel project settings.
+4. Deploy.
 
-2. Copy the example env file and fill in your values:
-   ```bash
-   cp .env.example .env.local
-   ```
-   (If `.env.example` is missing, create `.env.local` with the variables below.)
-
-3. Start Ollama (optional) and pull a model:
-   ```bash
-   ollama serve
-   ollama pull gemma3:4b
-   ```
-
-4. Run the dev server:
-   ```bash
-   npm run dev -- --hostname 127.0.0.1 --port 3100
-   ```
-   Open http://127.0.0.1:3100.
-
-## Environment variables
+### Environment variables
 
 All variables are read from `.env.local` (gitignored, never committed).
 
@@ -65,13 +54,13 @@ All variables are read from `.env.local` (gitignored, never committed).
 | `EMAIL_FROM` | For email | — | Sender address. Use `onboarding@resend.dev` for testing. |
 | `NEXT_PUBLIC_SITE_URL` | No | `http://localhost:3000` | Public origin for share links and email links. |
 
-## Supabase setup
+### Supabase setup
 
 1. Create a free project at https://supabase.com.
 2. Open the SQL Editor and run `supabase/schema.sql`.
 3. Copy the project URL, anon key, and service role key into `.env.local`.
 
-## Tests
+### Tests
 
 ```bash
 npm run lint
@@ -80,17 +69,45 @@ npm test
 npm run build
 ```
 
-## Deploy (Vercel Hobby, free)
+## Deployed URL
 
-1. Push to GitHub.
-2. Import the repo in Vercel.
-3. Add all env vars from the table above in Vercel project settings.
-4. Deploy.
+(Add Vercel URL here after deployment.)
 
-For local dev, use `OLLAMA_BASE_URL` and `OLLAMA_MODEL` so AI intake is free.
+## Decisions
 
-## Notes
+1. **Ollama over OpenAI for local dev.** I added local Ollama support because the
+   assignment says the tool must work with AI off and be free. Requiring a paid
+   OpenAI key for the only AI feature contradicts that. Ollama takes priority
+   when configured, skips the USD cap, and records no spend. Trade-off: two
+   code paths (OpenAI vs. Ollama) with different timeouts and token parameter
+   names.
 
-- `.env.local` is gitignored. Never commit secrets.
-- `README.md` is the only doc committed in Day 20.
-- The engine uses public list prices checked 18 Dec 2026. Results are estimates, not invoices.
+2. **In-memory dev reports.** When Supabase is not configured and
+   `NODE_ENV !== "production"`, share links use a `globalThis` Map. This lets
+   the public report page be tested locally without a database. Trade-off: dev
+   slugs vanish on server restart; production requires Supabase.
+
+3. **Deterministic engine, no AI in math.** Cost calculation, model
+   recommendations, and lever math are pure TypeScript with no LLM calls.
+   Trade-off: the engine can't adapt to novel workloads, but it's testable,
+   auditable, and free to run.
+
+4. **Fixed lever order with no double-counting.** Caching is calculated on the
+   recommended model, not the original. Batch applies only to the wait-eligible
+   share. Routing moves 20% to one tier lower. Meterline takes 20% of what
+   remains. Trade-off: the order matters and is documented, but a different
+   order would produce different (possibly higher) savings.
+
+5. **Process-memory rate limits.** Rate limits use an in-memory counter per
+   server instance. Trade-off: simple and free, but not shared across instances
+   in a serverless deployment. The daily spend cap is shared through Supabase
+   when configured.
+
+## Free stack
+
+- **AI intake**: Ollama (local, free) or OpenAI (optional, paid).
+- **Database**: Supabase free tier.
+- **Email**: Resend free tier (3,000 emails/month).
+- **Hosting**: Vercel Hobby (free).
+
+The app works with AI intake off. The manual form needs no API key.

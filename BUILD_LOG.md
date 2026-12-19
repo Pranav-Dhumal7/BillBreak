@@ -58,6 +58,34 @@ Not done today, on purpose:
   Those are human-only tasks.
 - No live model API calls were made. The app does not need API keys yet.
 
+## 2026-12-20 — Day 20
+
+Hours worked: 5.0 (estimate)
+
+Completed Day 20: documentation, CI and final polish.
+
+- Wrote ARCHITECTURE.md (system diagram, data flow, stack justification,
+  cost/latency bounds, scaling notes).
+- Wrote RETRO.md (hardest bug, reversed decision, prompt evolution,
+  AI tool usage, self-ratings).
+- Wrote GTM.md, UNIT_ECONOMICS.md, LANDING_COPY.md, METRICS.md.
+- Created .github/workflows/ci.yml (lint, typecheck, test, build on push).
+- Rewrote README.md to match assignment format (description, screenshots
+  placeholder, quick start, env vars, decisions, deployed URL placeholder).
+- Created .env.example with all variable names and safe defaults.
+- Created CUSTOMER_CONVERSATIONS.md template (user must fill with real
+  conversations).
+- Fixed minor cosmetic issue in ResultsView (space before middle dot in
+  shared report heading).
+- Ran lint, typecheck, tests (18/18) and build. All pass.
+
+Not done today (human-only tasks):
+
+- No real customer conversations collected yet.
+- No deployed URL (needs Vercel account and env var setup).
+- No screenshots or demo video recorded.
+- Git history covers only 2 distinct days (Dec 18–19), not the required 5.
+
 ## 2026-12-19 — Day 19
 
 Hours worked: 5.0 (estimate)
