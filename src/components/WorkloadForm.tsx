@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import type { ExtractedLineDraft, InferredField } from "@/lib/intake/schema";
+import { IntakeBox } from "./IntakeBox";
 import {
   PROVIDERS,
   getModelsByProvider,
@@ -16,6 +18,7 @@ import {
   SAMPLE_WORKLOAD,
   WORKLOAD_STORAGE_KEY,
   createEmptyLineDraft,
+  createLineId,
   parseWorkloadDraft,
   readBrowserStorage,
   restoreDraft,
@@ -48,6 +51,19 @@ function FieldError({ id, message }: { id: string; message?: string }) {
     <p id={id} role="alert" className="mt-1.5 text-xs font-medium leading-4 text-clay">
       {message}
     </p>
+  );
+}
+
+function inferredCount(map: Record<string, InferredField[]>): number {
+  return Object.values(map).reduce((sum, fields) => sum + fields.length, 0);
+}
+
+function InferredBadge({ show }: { show: boolean }) {
+  if (!show) return null;
+  return (
+    <span className="ml-1.5 inline-flex items-center rounded-full bg-sun/30 px-1.5 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-[0.1em] text-[#6d4d08]">
+      Inferred
+    </span>
   );
 }
 
@@ -98,6 +114,10 @@ export function WorkloadForm() {
     workloadToDraft(SAMPLE_WORKLOAD),
   );
   const [errors, setErrors] = useState<WorkloadErrors>({});
+  const [inferredFields, setInferredFields] = useState<
+    Record<string, InferredField[]>
+  >({});
+  const [intakeNotice, setIntakeNotice] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
 
@@ -141,6 +161,48 @@ export function WorkloadForm() {
       ),
     }));
     clearFieldErrors(lineId, Object.keys(patch) as LineField[]);
+    // Once the user edits an inferred value, it is their value, not a guess.
+    const edited = Object.keys(patch) as InferredField[];
+    setInferredFields((current) => {
+      const existing = current[lineId];
+      if (!existing) return current;
+      const remaining = existing.filter((field) => !edited.includes(field));
+      const next = { ...current };
+      if (remaining.length > 0) next[lineId] = remaining;
+      else delete next[lineId];
+      return next;
+    });
+  }
+
+  function applyExtracted(extracted: ExtractedLineDraft[]) {
+    const lines: LineDraft[] = extracted.map((item) => ({
+      id: createLineId(),
+      providerId: item.providerId,
+      modelId: item.modelId,
+      requestsPerMonth: item.requestsPerMonth,
+      avgInputTokens: item.avgInputTokens,
+      avgOutputTokens: item.avgOutputTokens,
+      taskType: item.taskType,
+      qualityRequirement: item.qualityRequirement,
+      repeatedPrefixPct: item.repeatedPrefixPct,
+      batchEligiblePct: item.batchEligiblePct,
+    }));
+    const inferred: Record<string, InferredField[]> = {};
+    extracted.forEach((item, index) => {
+      const line = lines[index];
+      if (line && item.inferredFields.length > 0) {
+        inferred[line.id] = [...item.inferredFields];
+      }
+    });
+
+    setDraft({ lines });
+    setInferredFields(inferred);
+    setErrors({});
+    setIntakeNotice(
+      inferredCount(inferred) > 0
+        ? `AI filled the form below. ${inferredCount(inferred)} ${inferredCount(inferred) === 1 ? "value is" : "values are"} marked Inferred. Check and edit them, then press Show my savings. No cost is calculated until you confirm.`
+        : "AI filled the form below. Check every value, then press Show my savings. No cost is calculated until you confirm.",
+    );
   }
 
   function updateNumber(lineId: string, field: NumericField, value: string) {
@@ -191,11 +253,19 @@ export function WorkloadForm() {
       delete next[lineId];
       return next;
     });
+    setInferredFields((current) => {
+      if (!current[lineId]) return current;
+      const next = { ...current };
+      delete next[lineId];
+      return next;
+    });
   }
 
   function resetSample() {
     setDraft(workloadToDraft(SAMPLE_WORKLOAD));
     setErrors({});
+    setInferredFields({});
+    setIntakeNotice(null);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -225,6 +295,17 @@ export function WorkloadForm() {
       aria-label="LLM workload builder"
       className="rounded-[2rem] border border-ink/10 bg-white/55 p-4 shadow-[0_24px_70px_-36px_rgba(18,43,38,0.35)] backdrop-blur-sm sm:p-7"
     >
+      <IntakeBox onApply={applyExtracted} />
+
+      {intakeNotice && (
+        <div
+          role="status"
+          className="mb-5 rounded-2xl border border-sun/50 bg-sun/15 px-4 py-3 text-sm font-medium leading-6 text-[#5c4206]"
+        >
+          {intakeNotice}
+        </div>
+      )}
+
       <div className="flex flex-col gap-3 border-b border-ink/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           <span className="rounded-full bg-ink px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-lime">
@@ -268,6 +349,8 @@ export function WorkloadForm() {
           const outputFieldId = `${line.id}-output`;
           const prefixFieldId = `${line.id}-prefix`;
           const batchFieldId = `${line.id}-batch`;
+          const inferred = inferredFields[line.id] ?? [];
+          const isInferred = (field: InferredField) => inferred.includes(field);
 
           const numericFields: Array<{
             field: NumericField;
@@ -364,6 +447,7 @@ export function WorkloadForm() {
                 <div>
                   <label htmlFor={providerFieldId} className={LABEL_CLASS}>
                     Provider
+                    <InferredBadge show={isInferred("providerId")} />
                   </label>
                   <select
                     id={providerFieldId}
@@ -390,6 +474,7 @@ export function WorkloadForm() {
                 <div>
                   <label htmlFor={modelFieldId} className={LABEL_CLASS}>
                     Model
+                    <InferredBadge show={isInferred("modelId")} />
                   </label>
                   <select
                     id={modelFieldId}
@@ -414,6 +499,7 @@ export function WorkloadForm() {
                 <div>
                   <label htmlFor={taskFieldId} className={LABEL_CLASS}>
                     Task type
+                    <InferredBadge show={isInferred("taskType")} />
                   </label>
                   <select
                     id={taskFieldId}
@@ -432,6 +518,7 @@ export function WorkloadForm() {
                 <div>
                   <label htmlFor={qualityFieldId} className={LABEL_CLASS}>
                     Quality requirement
+                    <InferredBadge show={isInferred("qualityRequirement")} />
                   </label>
                   <select
                     id={qualityFieldId}
@@ -461,6 +548,7 @@ export function WorkloadForm() {
                     <div key={item.field}>
                       <label htmlFor={item.id} className={LABEL_CLASS}>
                         {item.label}
+                        <InferredBadge show={isInferred(item.field)} />
                       </label>
                       <input
                         id={item.id}
