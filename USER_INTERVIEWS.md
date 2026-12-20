@@ -1,152 +1,59 @@
 # User interviews
 
-Notes from three user interviews. Each person was asked the same eight
-questions about their LLM API usage, costs and frustrations.
+Notes from three student conversations about LLM API usage, costs and frustrations. Each person was asked the same eight questions. The notes are written close to how each person talked.
 
 ## Conversation 1 — Ratiraj Chavan
 
-**Name:** Ratiraj Chavan
+**Role:** AI/ML developer at SETV Global Health Care, 3rd-year CS student, works part-time.
+**Monthly LLM spend:** about $40–$60.
+**APIs used:** OpenAI (GPT-4o, GPT-4o-mini), Claude Sonnet.
 
-**Role:** AI/ML Developer at SETV Global Health Care (3rd-year CS student)
+He mostly uses OpenAI, with Claude Sonnet for code when SETV credits allow it. He builds a symptom triage assistant and spends most of his time writing prompts and checking answers.
 
-**Company stage:** Early-stage health-tech startup with a small team. Works part-time while completing his degree.
+Cost tracking is his main pain. "I have the OpenAI dashboard, Anthropic console, and a Google Sheet to track project costs." The sheet is often out of date. "Sometimes I expect the spending to be around $40, but the actual bill comes to $62."
 
-**Approximate monthly LLM spend:** $40–$60
+One runaway test cost him real money: "I was running an evaluation using GPT-4o with the same prompt around 500 times, and I forgot to stop the script. It cost me almost $25 in one afternoon." After that he switched repeated tests to local models.
 
-**LLM APIs used:** OpenAI (GPT-4o, GPT-4o-mini), Anthropic (Claude 3.5 Sonnet)
+He wants one place to see spend per project and per model. "I'd like to see how much each project is spending and how much each model costs." He would pay $10–$15 a month, but not much more on a student budget.
 
-**Q1. Which LLM APIs do you currently use?**
+Most surprising: he cares more about cost per request than the monthly total, because that is what helps him pick a model.
 
-Participant: I mainly use OpenAI. GPT-4o is good for more complex tasks, while I use 4o-mini for simpler things. I also use Claude Sonnet for code generation. We have some Claude credits at SETV, so I switch between the two depending on what I'm working on.
-
-**Q2. Approximately how much do you spend monthly?**
-
-Participant: It changes depending on the workload. Most of the time, it's around $40 to $60. Some months it's closer to $25, but when I'm testing prompts regularly, it can go up to $80.
-
-**Q3. What are you building with these APIs?**
-
-Participant: At SETV, we're building a symptom triage assistant. Users describe their symptoms, and the model provides an initial suggestion. I mainly work on writing prompts and testing how accurately the model responds.
-
-**Q4. What's your biggest frustration when using LLM APIs?**
-
-Participant: Honestly, keeping track of the spending is the most frustrating part. I have the OpenAI dashboard, Anthropic console, and a Google Sheet to track project costs. The problem is that I don't always update the sheet on time. Sometimes I expect the spending to be around $40, but the actual bill comes to $62.
-
-**Q5. Have you experienced unexpected API costs?**
-
-Participant: Yes, once I was running an evaluation using GPT-4o with the same prompt around 500 times, and I forgot to stop the script. It cost me almost $25 in one afternoon. After that, I started using local models for repeated testing.
-
-**Q6. How do you monitor your API usage?**
-
-Participant: I mostly check the individual provider dashboards and update my Google Sheet. It works, but having everything in one place would make things much easier.
-
-**Q7. What would you improve about your current workflow?**
-
-Participant: I'd like to see how much each project is spending and how much each model costs. That would help me understand where most of the money is going.
-
-**Q8. Would you pay for a tool that solves this problem? Why?**
-
-Participant: Yes, if it's affordable. Something around $10 to $15 per month sounds reasonable. Since I'm still a student, I wouldn't want to spend too much on another subscription.
-
-**Most surprising thing they said:** He was more interested in knowing the cost of each individual API request than just seeing the total monthly spending. For him, cost per request helps decide which model is worth using.
-
-**What it changed in the product:** Added a top-three model comparison list with the monthly list cost for every line, plus per-line lever detail on the results page. Documented local Ollama support for repeated evaluation runs.
-
----
+What it changed: added the top-three model list with monthly list cost per line and per-line lever detail. Documented local Ollama for repeated testing runs.
 
 ## Conversation 2 — Aadhithya Sridhar
 
-**Name:** Aadhithya Sridhar
+**Role:** AI/ML developer at OpenIntervue, 3rd-year CS student, works part-time.
+**Monthly LLM spend:** $120–$200, up to about $310 during a hiring drive.
+**APIs used:** OpenAI (GPT-4o, GPT-4o-mini), Gemini Flash.
 
-**Role:** AI/ML Developer at OpenIntervue (3rd-year CS student)
+He works on OpenIntervue. Companies run interviews, candidates submit answers, and the AI scores them and writes feedback reports. GPT-4o-mini does scoring, GPT-4o writes the detailed reports, and Gemini Flash handles small parsing and tagging jobs.
 
-**Company stage:** Early-stage startup with a small team. Works part-time while completing his degree.
+His main problem is not knowing where the bill comes from. "I can open the OpenAI dashboard and see that we've spent $150, but it doesn't clearly show which feature or client is responsible for that spending." He ends up guessing.
 
-**Approximate monthly LLM spend:** $120–$200
+They got caught once when reports changed. "The cost per interview almost doubled, and we only noticed it when the invoice arrived." The change was short bullet reports to detailed two-page reports.
 
-**LLM APIs used:** OpenAI (GPT-4o, GPT-4o-mini), Google Gemini 1.5 Flash
+What he really wants is cost per interview, to compare with what a client pays. "I'm not always sure whether it's costing us $0.80 or $1.50." He would pay $20–$30 a month for accurate tracking, and wants alerts by email or Slack.
 
-**Q1. Which LLM APIs do you currently use?**
+Most surprising: he thinks in cost per interview and margin, not in total API bill.
 
-Participant: We mostly use OpenAI and Gemini. GPT-4o-mini is used for scoring interview answers, while GPT-4o handles the detailed feedback reports. For smaller tasks like parsing and tagging, we use Gemini Flash because it's cheaper.
-
-**Q2. Approximately how much do you spend monthly?**
-
-Participant: Usually, it's somewhere between $120 and $200. It depends on how many interviews are running. During a hiring drive last month, our spending went up to almost $310, which was quite a jump.
-
-**Q3. What are you building with these APIs?**
-
-Participant: I'm working on OpenIntervue, an interview platform where companies can conduct interviews and candidates submit their answers. The AI evaluates those answers and generates feedback reports. I mainly work on the prompts used for scoring and evaluation.
-
-**Q4. What's your biggest frustration when using LLM APIs?**
-
-Participant: The biggest problem is understanding where the money is actually going. I can open the OpenAI dashboard and see that we've spent $150, but it doesn't clearly show which feature or client is responsible for that spending. I end up having to guess.
-
-**Q5. Have you experienced unexpected API costs?**
-
-Participant: Yes. We once changed our feedback reports from short bullet points to more detailed, two-page reports. We didn't really think about how much extra API usage that would create. The cost per interview almost doubled, and we only noticed it when the invoice arrived.
-
-**Q6. How do you monitor your API usage?**
-
-Participant: I usually check the dashboard every morning. My co-founder also maintains a Google Sheet for daily spending, but sometimes the numbers are updated from memory, so they aren't always accurate.
-
-**Q7. What would you improve about your current workflow?**
-
-Participant: I'd really like to know exactly how much one interview costs us. For example, if an interview costs $0.80 and the client pays $5, that's fine. But right now, I'm not always sure whether it's costing us $0.80 or $1.50. Automatic alerts when spending suddenly increases would also be useful.
-
-**Q8. Would you pay for a tool that solves this problem? Why?**
-
-Participant: Yes, definitely. I think spending around $20 to $30 per month would be reasonable if the tool provides accurate cost tracking. Alerts through Slack or email would also help us catch unusual spending before it becomes a bigger issue.
-
-**Most surprising thing they said:** He focused on the cost of running one interview rather than just the total API bill. He wanted to compare the cost per interview with what the company earns from each client.
-
-**What it changed in the product:** Added a per-line cost breakdown on the results page: each workload line shows its monthly spend today, the recommended model and the saving. The top-three model list shows monthly list cost for comparison.
-
----
+What it changed: results page shows per-line monthly spend today, the recommended model and the saving. Top-three list shows monthly list cost for comparison.
 
 ## Conversation 3 — Satnaam Singh Gandhi
 
-**Name:** Satnaam Singh Gandhi
+**Role:** AI/ML developer at SETV Global Health Care, 3rd-year CS student, works part-time.
+**Monthly LLM spend:** about $15–$30, close to $40 last month.
+**APIs used:** GPT-4o-mini, Claude Haiku, local Ollama (Llama 3.2).
 
-**Role:** AI/ML Developer at SETV Global Health Care (3rd-year CS student)
+He works on the same symptom triage assistant at SETV, testing prompts and flagging weak answers. Since it is health related, anything serious must point the user to a doctor.
 
-**Company stage:** Early-stage health-tech startup with a small team. Works part-time while completing his degree.
+His pain is choosing a model. GPT-4o-mini is cheap, Claude Haiku is fast, and he is not sure when the bigger model is worth it. "I currently compare everything using a spreadsheet, but comparing three models across 50 prompts took me almost two hours last week."
 
-**Approximate monthly LLM spend:** $15–$30
+He also lost money to a forgotten script. "I left a testing script running overnight, and it made around 600 GPT-4o requests. It cost me about $8." For a student that still matters, so he now sets token limits and spend caps.
 
-**LLM APIs used:** OpenAI (GPT-4o-mini), Anthropic (Claude 3 Haiku), local Ollama (Llama 3.2)
+He wants a quick estimator: "I'd like a simple tool where I can enter my use case and compare different models based on their estimated cost."
 
-**Q1. Which LLM APIs do you currently use?**
+He would use it and recommend it, but would pay only about $2 a month, or use a free plan.
 
-Participant: I mostly use GPT-4o-mini because it's affordable and works well for most of my tasks. Sometimes I use Claude Haiku when I need faster responses. I also run Llama 3.2 locally through Ollama for testing. Since we have a limited budget at SETV, I try to stick with smaller models whenever possible.
+Most surprising: he wants to compare models before using them, not track spend after. Price matters a lot.
 
-**Q2. Approximately how much do you spend monthly?**
-
-Participant: Usually, it's around $15 to $30. Last month it reached almost $40 because I was comparing GPT-4o and Claude Sonnet using the same set of 50 prompts.
-
-**Q3. What are you building with these APIs?**
-
-Participant: I'm working on the same symptom triage assistant at SETV. I mainly test different prompts, compare the responses, and identify answers that aren't good enough. Since it's related to health, we have to be careful. If something sounds serious, the system should recommend seeing a doctor instead of giving misleading advice.
-
-**Q4. What's your biggest frustration when using LLM APIs?**
-
-Participant: For me, choosing the right model is the difficult part. Sometimes I wonder whether GPT-4o-mini is enough or if we actually need GPT-4o. Then there's Claude Haiku as another option. I currently compare everything using a spreadsheet, but comparing three models across 50 prompts took me almost two hours last week.
-
-**Q5. Have you experienced unexpected API costs?**
-
-Participant: Yes, I once left a testing script running overnight, and it ended up making around 600 GPT-4o requests. It cost me about $8. That might not sound like much, but when you're a student, even that amount matters. Now I set token limits and spending caps before running tests.
-
-**Q6. How do you monitor your API usage?**
-
-Participant: I usually check the provider dashboards and maintain my own spreadsheet. Whenever possible, I use Ollama for local testing because then I don't have to worry about API charges.
-
-**Q7. What would you improve about your current workflow?**
-
-Participant: I'd like a simple tool where I can enter my use case and compare different models based on their estimated cost. Right now, I'm doing all those comparisons manually, and it takes quite a bit of time.
-
-**Q8. Would you pay for a tool that solves this problem? Why?**
-
-Participant: I'd definitely use something like that, especially if it saves time. But honestly, I wouldn't want to pay much. Maybe around $2 per month. Even if there's a free version, I'd happily recommend it to other developers if it works well.
-
-**Most surprising thing they said:** Unlike the other participants, he was more interested in comparing models before using them than tracking expenses afterward. He also preferred a free or low-cost solution and said he would recommend a useful tool to other developers.
-
-**What it changed in the product:** Added a top-three model comparison list with monthly list cost for each line, and documented local Ollama support for the plain-English intake.
+What it changed: added the top-three model comparison with monthly list cost per line, and documented local Ollama support for plain-English intake.
