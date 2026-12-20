@@ -16,7 +16,7 @@ don't have time to benchmark models or track provider price changes.
 
 ![Shared report page](docs/screenshots/shared.png)
 
-Demo video: (add link here)
+[Watch the demo video](https://drive.google.com/file/d/147P9xk4qvhvcRgiqSxQYYZg0wr-DRbnJ/view?usp=sharing) — deployed app: form to results.
 
 ## Quick start
 
