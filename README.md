@@ -8,11 +8,15 @@ don't have time to benchmark models or track provider price changes.
 
 ## Screenshots and demo video
 
-- Screenshot 1: Home page with sample audit (add `docs/screenshots/home.png`)
-- Screenshot 2: Workload form with AI intake (add `docs/screenshots/form.png`)
-- Screenshot 3: Results page with lever chart (add `docs/screenshots/results.png`)
-- Screenshot 4: Shared report page (add `docs/screenshots/shared.png`)
-- Demo video: (add link here)
+![Home page with sample audit](docs/screenshots/home.png)
+
+![Workload form with AI intake](docs/screenshots/form.png)
+
+![Results page with lever chart](docs/screenshots/results.png)
+
+![Shared report page](docs/screenshots/shared.png)
+
+Demo video: (add link here)
 
 ## Quick start
 
@@ -69,9 +73,16 @@ npm test
 npm run build
 ```
 
+Lighthouse mobile on the deployed home page: Performance 99 and 100 across two
+runs, Accessibility 96, Best Practices 100.
+
 ## Deployed URL
 
-(Add Vercel URL here after deployment.)
+https://billbreak-meterline.vercel.app
+
+AI intake is off on the deployed site (`AI_INTAKE_ENABLED=false`) because no
+OpenAI key is set for production. The manual form, cost engine, share links
+and lead email work.
 
 ## Decisions
 

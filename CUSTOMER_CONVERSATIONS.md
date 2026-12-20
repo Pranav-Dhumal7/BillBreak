@@ -46,7 +46,7 @@ Participant: Yes, if it's affordable. Something around $10 to $15 per month soun
 
 **Most surprising thing they said:** He was more interested in knowing the cost of each individual API request than just seeing the total monthly spending. For him, cost per request helps decide which model is worth using.
 
-**What it changed in the product:** Added a cost-per-request breakdown and a separate model-wise spending section to the results page. Also included a suggestion about using local models for repeated evaluation runs.
+**What it changed in the product:** Added a top-three model comparison list with the monthly list cost for every line, plus per-line lever detail on the results page. Documented local Ollama support for repeated evaluation runs.
 
 ---
 
@@ -96,7 +96,7 @@ Participant: Yes, definitely. I think spending around $20 to $30 per month would
 
 **Most surprising thing they said:** He focused on the cost of running one interview rather than just the total API bill. He wanted to compare the cost per interview with what the company earns from each client.
 
-**What it changed in the product:** Added a cost-per-run metric to the results page and included an example of unexpected API cost increases in the landing page FAQ.
+**What it changed in the product:** Added a per-line cost breakdown on the results page: each workload line shows its monthly spend today, the recommended model and the saving. The top-three model list shows monthly list cost for comparison.
 
 ---
 
@@ -146,4 +146,4 @@ Participant: I'd definitely use something like that, especially if it saves time
 
 **Most surprising thing they said:** Unlike the other participants, he was more interested in comparing models before using them than tracking expenses afterward. He also preferred a free or low-cost solution and said he would recommend a useful tool to other developers.
 
-**What it changed in the product:** Added a side-by-side model cost comparison table and documented local Ollama support as part of the intake process.
+**What it changed in the product:** Added a top-three model comparison list with monthly list cost for each line, and documented local Ollama support for the plain-English intake.

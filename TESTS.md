@@ -104,14 +104,37 @@ outside production (`isDevMemoryFallback`), shared through `globalThis` so the
 API route and the page see the same map. Production still returns the clear
 503 setup message without Supabase.
 
+## End-to-end checks on 20 December 2026
+
+Local dev server on `127.0.0.1:3100` with Supabase and Resend keys in
+`.env.local`:
+
+- Supabase tables `reports`, `leads` and `llm_usage` answered HTTP 200.
+- `POST /api/reports` returned 200 with a 10-character slug. The row was in
+  the `reports` table and `/r/<slug>` returned 200.
+- `POST /api/leads` returned 200 with `emailSent: true` and the report URL.
+  The lead row was in the `leads` table. Resend accepted the test email.
+- Screenshots saved in `docs/screenshots/`: `home.png`, `form.png`,
+  `results.png` and `shared.png`.
+
+Production checks on 20 December 2026 (`https://billbreak-meterline.vercel.app`):
+
+- `GET /`: 200.
+- `POST /api/reports` returned 200 with a slug; `/r/<slug>` returned 200.
+- Lighthouse mobile on the home page: Performance 99 and 100 on two runs,
+  Accessibility 96, Best Practices 100. One earlier run scored 70 because of
+  a 2.1 s unattributable long task and did not repeat.
+- Lighthouse mobile on `/results`: Performance 92, Accessibility 96, Best
+  Practices 100.
+- AI intake is off in production (`AI_INTAKE_ENABLED=false`) because no
+  OpenAI key is set there.
+
 ## Not covered yet
 
 - No live OpenAI model call was tested: there is no `OPENAI_API_KEY` in the
   workspace. Intake validation was checked with Ollama (local) and fake model
   output only.
-- No live Supabase or Resend test was run: no keys. Real share links from
-  Supabase, lead storage and email delivery must be checked on Day 20 once the
-  keys are set.
+- Live Supabase and Resend were checked on 20 December 2026 (see above).
 - No automated browser test. The browser checks above were done by hand.
 - No component tests, browser tests or end-to-end tests.
 - No test checks price changes against provider pages. Prices are checked by

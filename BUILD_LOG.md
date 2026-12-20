@@ -79,12 +79,26 @@ Completed Day 20: documentation, CI and final polish.
   shared report heading).
 - Ran lint, typecheck, tests (18/18) and build. All pass.
 
+- Filled `CUSTOMER_CONVERSATIONS.md` with three student interviews.
+- Re-aligned the "what it changed in the product" notes in
+  `CUSTOMER_CONVERSATIONS.md` with features the app really has.
+- Checked Supabase share links, lead storage and Resend delivery end to end
+  from a local dev server.
+- Captured four screenshots in `docs/screenshots/` (home, form, results,
+  shared report).
+- Deployed to Vercel at https://billbreak-meterline.vercel.app. Set Supabase,
+  Resend and site URL env vars in Vercel. Kept AI intake off in production
+  (`AI_INTAKE_ENABLED=false`) because no OpenAI key is set there.
+- Verified the production home page (200) and a share link created in
+  production (200 on `/r/<slug>`).
+- Ran Lighthouse mobile on the production home page: Performance 99 and 100
+  on two runs, Accessibility 96, Best Practices 100. One first run scored 70
+  because of a 2.1 s unattributable long task; it did not repeat.
+
 Not done today (human-only tasks):
 
-- No real customer conversations collected yet.
-- No deployed URL (needs Vercel account and env var setup).
-- No screenshots or demo video recorded.
-- Git history covers only 2 distinct days (Dec 18–19), not the required 5.
+- No demo video recorded.
+- Git history covers only 3 distinct days (Dec 18–20), not the required 5.
 
 ## 2026-12-19 — Day 19
 
