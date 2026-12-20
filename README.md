@@ -16,7 +16,7 @@ don't have time to benchmark models or track provider price changes.
 
 ![Shared report page](docs/screenshots/shared.png)
 
-[Watch the demo video (WebM)](docs/demo.webm) — deployed app: form to results.
+Demo video: (add link here)
 
 ## Quick start
 
