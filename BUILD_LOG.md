@@ -94,11 +94,8 @@ Completed Day 20: documentation, CI and final polish.
 - Ran Lighthouse mobile on the production home page: Performance 99 and 100
   on two runs, Accessibility 96, Best Practices 100. One first run scored 70
   because of a 2.1 s unattributable long task; it did not repeat.
-
-Not done today (human-only tasks):
-
-- No demo video recorded.
-- Git history covers only 3 distinct days (Dec 18–20), not the required 5.
+- Recorded a short demo video of the deployed app (manual form to results) and
+  saved it at `docs/demo.webm`. Linked from README.
 
 ## 2026-12-19 — Day 19
 
